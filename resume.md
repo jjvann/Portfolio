@@ -18,17 +18,17 @@ Bachelor of Science, Informatics (Concentration: UX Design)
 ### Texas Men's Lacrosse Apparel & Merchandise, Austin, TX | 2025 – Present
 
 - Longhorn Shootout: design and sell merchandise each year at a tournament the team hosts for K–12 teams; generated $55K in onsite merchandise revenue at the 2026 tournament
-- Pink Out Game: designed custom uniforms (jerseys and shorts) and helmet decals for a breast cancer awareness game scheduled for Feb 19, 2027
+- Team Apparel: design and sell all apparel the team wears and sells, including uniforms, warm-ups, sweats, and team shop
 - Shootout for Soldiers: designed military-themed jerseys for Texas and rival Texas A&M for a charity game honoring veterans; raised $1,500 through online and in-person donations
 - Manage production with vendors including BSN and Austin Screen Printing
 
 ### Beyond Malibu Shop Brand & Merchandise Line, Young Life Camp | In progress, Summer 2027
 
-- Taking over the camp shop's full product lineup, developing a new brand identity and merchandise line that builds on the camp's story and personality
+- Taking over the camp shop's full product lineup, building on current brand identity and merchandise line that builds on the camp's story and personality
 
 ### Hill Country Margaritas Merchandise Line, Austin, TX | Summer 2025
 
-- Designed an eight-piece merchandise line (1 hoodie, 3 shirts, 3 hats, 1 dog toy) for an Austin margarita machine rental company
+- Designed a nine-piece merchandise line (1 hoodie, 4 shirts, 3 hats, 1 dog toy) for an Austin margarita machine rental company
 
 ## Experience
 
@@ -43,7 +43,7 @@ Equipment Manager (Apr 2026 – Present), Assistant Equipment Manager (Apr 2025 
 
 Mountain Guide (Summer 2026); Lead Guide and Shop Manager (incoming, Summer 2027)
 
-- Led 6-day backpacking and sea kayaking trips for groups of 7–19 high school and college students, responsible for safety, meals, camp setup, and daily programming
+- Led 6-day backpacking and sea kayaking trips for groups of high school and college students, responsible for safety, meals, camp setup, and daily programming
 - Served as trip medic while leading under demanding physical conditions
 
 ### Hill Country Margaritas, Austin, TX | Jul 2025 – Feb 2026
@@ -55,10 +55,10 @@ Technician
 ## Skills
 
 - Design tools: Adobe Illustrator, Adobe Photoshop, Canva, Figma/FigJam
-- Prototyping: Shapr3D (3D modeling and prototyping)
+- Prototyping: Shapr3D, Autodesk Fusion
 - Production: Screen printing, vendor management, inventory management
 - Research: User interviews, surveys, human-centered design
 
 ## Interests
 
-Camping, backpacking, sea kayaking, team sports, fitness, reading
+Camping, backpacking, sea kayaking, team sports, fitness, reading, video production

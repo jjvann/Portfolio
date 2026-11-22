@@ -8,14 +8,14 @@ coverAlt: Concept mockup of a green Hill Country Margs hoodie with a black star 
 coverFocus: 50% 0%
 coverFocusMobile: 50% 0%
 logo: logo.webp
-summary: An eight-piece concept merch line for an Austin margarita machine rental company. Never put into production.
+summary: A nine-piece concept merch line for an Austin margarita machine rental company. Never put into production.
 meta:
   - label: Type
     value: Concept project, never produced
   - label: Timeframe
     value: Summer 2025
   - label: Pieces
-    value: 1 hoodie, 3 shirts, 3 hats, 1 dog toy
+    value: 1 hoodie, 4 shirts, 3 hats, 1 dog toy
 gallery:
   - heading: The collection
     file: collection-overview.webp
@@ -97,6 +97,6 @@ I worked at Hill Country Margaritas, a margarita machine rental company in Austi
 
 **The concept.** I kept the brand's existing green and paired it with black. The star motif came from Hollywood inspiration, because I think Austin is a young Hollywood. I wanted the line to feel western in an Austin way: a version of western that's a little more streetwear and elevated.
 
-**The pieces.** The line has eight pieces: one hoodie, three shirts, three hats, and a dog toy. Some of them have nothing to do with drinking. I made them anyway because they fit the brand's vibe.
+**The pieces.** The line has nine pieces: one hoodie, four shirts, three hats, and a dog toy. Some of them have nothing to do with drinking. I made them anyway because they fit the brand's vibe.
 
 **Process.** I got every idea I had out first, then started getting creative. I worked with new tools, including different features in Canva, and kept pushing the Hill Country theme, then started thinking outside the box.

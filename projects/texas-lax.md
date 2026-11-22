@@ -46,6 +46,9 @@ gallery:
     alt: Pencil sketch of a longhorn logo inside a lacrosse goal, with the words Aim for the horns, Texas Lacrosse underneath
     caption: "Sketch: Aim for the horns"
     size: half
+  - file: hat-corduroy-cream.webp
+    alt: Cream corduroy hat with a cream rope and "Texas Lacrosse" embroidered in orange, shown from the front and the side, where a small orange outline of Texas is stitched
+    caption: Corduroy hat
   - file: performance-tee-burnt-orange.webp
     alt: Burnt orange performance T-shirt with a white longhorn logo and the word Lacrosse
     caption: Performance tee
@@ -57,9 +60,6 @@ gallery:
   - file: polo-white.webp
     alt: White polo with an orange longhorn logo and the word Lacrosse
     caption: Polo
-  - file: snapback-cream.webp
-    alt: Cream snapback hat with "Texas Lacrosse" in orange script and a red rope, shown from the front and side
-    caption: Snapback hat
   - heading: Merch in person
     file: merch-display-pegboard.webp
     alt: Texas Lacrosse T-shirts, long sleeves, a hoodie and a cap hanging on a pegboard display at an outdoor merchandise stand

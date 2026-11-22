@@ -28,12 +28,14 @@ export default function (eleventyConfig) {
   // Makes phone-sized and desktop-sized copies (AVIF + WebP) and sets width/height.
   eleventyConfig.addAsyncShortcode(
     "image",
-    async function (src, alt, sizes = "100vw", loading = "lazy", cls = "") {
+    async function (src, alt, sizes = "100vw", loading = "lazy", cls = "", quality = 75) {
       const metadata = await Image(src, {
         widths: [480, 800, 1200, 1600],
         formats: ["avif", "webp"],
         outputDir: "_site/img/",
         urlPath: "/img/",
+        sharpAvifOptions: { quality },
+        sharpWebpOptions: { quality },
         cacheOptions: { directory: ".cache" },
       });
       return Image.generateHTML(metadata, {

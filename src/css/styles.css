@@ -39,6 +39,11 @@
 /* ---------- Basics ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+/* Desktop text scales with the window: 16px at a 1440px-wide window, smaller when narrower, larger on big screens.
+   Everything sized in rem follows this. Phones keep the normal 16px. */
+@media (min-width: 761px) {
+  html { font-size: clamp(13px, calc(0.5vw + 8.8px), 22px); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
