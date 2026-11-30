@@ -3,9 +3,10 @@ title: Beyond Malibu Shop Brand & Merchandise Line
 shortTitle: Beyond Malibu
 order: 3
 tag: In progress
-cover: guide-hand-signs-beanie.webp
-coverAlt: A smiling hiker in a camouflage beanie and gray rain jacket throwing up two hand signs in front of a forested mountain wrapped in cloud
+cover: guide-crewneck-beanie.webp
+coverAlt: A smiling hiker in a camouflage beanie and a dark green Beyond Malibu crewneck throwing up two hand signs in front of a forested mountain wrapped in cloud
 coverFocus: 50% 30%
+coverFocusMobile: 50% 58%
 logo: logo.webp
 summary: A new brand identity and merchandise line for the shop at Beyond Malibu, a Young Life camp in British Columbia.
 meta:
