@@ -16,21 +16,6 @@ meta:
   - label: Vendors
     value: BSN and Austin Screen Printing
 gallery:
-  - heading: Shootout for Soldiers uniforms
-    file: team-sunset-flags.webp
-    alt: Three Texas Men's Lacrosse players in white camouflage uniforms at sunset, holding a burnt orange Texas flag and an American flag
-  - file: uniform-texas-jerseys.webp
-    alt: Design sheet for the Texas jersey in a white and gray camouflage pattern with orange numbers and trim, shown front and back with patch and color options
-    also:
-      - file: uniform-texas-shorts.webp
-        alt: Design sheet for white and gray camouflage shorts with orange trim and a longhorn logo, shown from the side, front and back
-    caption: Jersey and shorts design, Texas (arctic camo with burnt orange)
-  - file: uniform-texas-am-jerseys.webp
-    alt: Design sheet for the Texas A&M jersey in a desert camouflage pattern with brown numbers, shown front and back with patch and color options
-    also:
-      - file: uniform-texas-am-shorts.webp
-        alt: Design sheet for desert camouflage shorts with brown trim and a Texas A&M logo, shown from the side, front and back
-    caption: Jersey and shorts design, Texas A&M (inspired by Corps of Cadets colors)
   - heading: Apparel
     file: tshirt-white-hook-em.webp
     alt: White pocket T-shirt, front with a small longhorn logo and back with a longhorn wearing a lacrosse helmet and the words Texas Lacrosse Hook 'Em
@@ -60,14 +45,21 @@ gallery:
   - file: polo-white.webp
     alt: White polo with an orange longhorn logo and the word Lacrosse
     caption: Polo
-  - heading: Merch in person
-    file: merch-display-pegboard.webp
-    alt: Texas Lacrosse T-shirts, long sleeves, a hoodie and a cap hanging on a pegboard display at an outdoor merchandise stand
-    caption: Merch display
-    size: half
-  - file: young-fan-with-helmet.webp
-    alt: A young fan in a burnt orange hoodie and a Texas lacrosse helmet holding up a lacrosse ball in front of racks of merchandise
-    size: half
+  - heading: Shootout for Soldiers uniforms
+    file: team-sunset-flags.webp
+    alt: Three Texas Men's Lacrosse players in white camouflage uniforms at sunset, holding a burnt orange Texas flag and an American flag
+  - file: uniform-texas-jerseys.webp
+    alt: Design sheet for the Texas jersey in a white and gray camouflage pattern with orange numbers and trim, shown front and back with patch and color options
+    also:
+      - file: uniform-texas-shorts.webp
+        alt: Design sheet for white and gray camouflage shorts with orange trim and a longhorn logo, shown from the side, front and back
+    caption: Jersey and shorts design, Texas (arctic camo with burnt orange)
+  - file: uniform-texas-am-jerseys.webp
+    alt: Design sheet for the Texas A&M jersey in a desert camouflage pattern with brown numbers, shown front and back with patch and color options
+    also:
+      - file: uniform-texas-am-shorts.webp
+        alt: Design sheet for desert camouflage shorts with brown trim and a Texas A&M logo, shown from the side, front and back
+    caption: Jersey and shorts design, Texas A&M (inspired by Corps of Cadets colors)
 ---
 I design the apparel, uniforms and merchandise for Texas Men's Lacrosse. I started as Assistant Equipment Manager in April 2025, and I was given full control over certain projects, like the Longhorn Shootout merch and the Shootout for Soldiers uniforms. I wasn't yet in charge of ordering or overseeing everything the team wore. In April 2026 I was promoted to Equipment Manager. Now I'm in charge of everything the team wears, including ordering, inventory and distribution for a roster of about 50 players, and I have an assistant of my own.
 

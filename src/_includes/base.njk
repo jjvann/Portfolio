@@ -57,6 +57,54 @@
       window.addEventListener('load', syncGallery);
     }
 
+    // Phones and narrow windows: tap a project photo to see it full screen, tap X (or anywhere, or Esc) to close
+    if (gallery) {
+      var narrow = window.matchMedia('(max-width: 900px)');
+      var box = null;
+      var lastFocus = null;
+      var closeBox = function () {
+        if (!box) return;
+        box.remove();
+        box = null;
+        document.documentElement.classList.remove('lightbox-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+      var openBox = function (img) {
+        lastFocus = document.activeElement;
+        var pic = img.closest('picture') || img;
+        var copy = pic.cloneNode(true);
+        var inner = copy.tagName === 'IMG' ? copy : copy.querySelector('img');
+        copy.querySelectorAll('source').forEach(function (src) { src.setAttribute('sizes', '100vw'); });
+        inner.setAttribute('sizes', '100vw');
+        inner.setAttribute('loading', 'eager');
+        box = document.createElement('div');
+        box.className = 'lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-label', 'Photo, full screen');
+        box.appendChild(copy);
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'lightbox-close';
+        x.setAttribute('aria-label', 'Close photo');
+        x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+        box.appendChild(x);
+        box.addEventListener('click', closeBox);
+        document.body.appendChild(box);
+        document.documentElement.classList.add('lightbox-open');
+        x.focus();
+      };
+      gallery.addEventListener('click', function (e) {
+        if (!narrow.matches || e.target.tagName !== 'IMG') return;
+        openBox(e.target);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeBox();
+      });
+      if (narrow.addEventListener) narrow.addEventListener('change', closeBox);
+      else if (narrow.addListener) narrow.addListener(closeBox);
+    }
+
     // Home page only: highlight the nav link for the section you are in
     var sections = document.querySelectorAll('[data-nav-section]');
     if (sections.length && 'IntersectionObserver' in window) {
