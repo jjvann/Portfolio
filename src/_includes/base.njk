@@ -57,41 +57,100 @@
       window.addEventListener('load', syncGallery);
     }
 
-    // Phones and narrow windows: tap a project photo to see it full screen, tap X (or anywhere, or Esc) to close
+    // Phones and narrow windows: tap a project photo to see it full screen.
+    // Swipe left/right for the next/previous photo, swipe up/down (or tap X, or Esc) to close.
     if (gallery) {
       var narrow = window.matchMedia('(max-width: 900px)');
-      var box = null;
-      var lastFocus = null;
+      var box = null, stage = null, counter = null, lastFocus = null, current = 0;
+      var photos = [].slice.call(gallery.querySelectorAll('img'));
+
       var closeBox = function () {
         if (!box) return;
         box.remove();
-        box = null;
+        box = stage = counter = null;
         document.documentElement.classList.remove('lightbox-open');
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       };
-      var openBox = function (img) {
-        lastFocus = document.activeElement;
-        var pic = img.closest('picture') || img;
+      var show = function (i, dir) {
+        current = i;
+        var src = photos[i];
+        var pic = src.closest('picture') || src;
         var copy = pic.cloneNode(true);
         var inner = copy.tagName === 'IMG' ? copy : copy.querySelector('img');
-        copy.querySelectorAll('source').forEach(function (src) { src.setAttribute('sizes', '100vw'); });
+        copy.querySelectorAll('source').forEach(function (el) { el.setAttribute('sizes', '100vw'); });
         inner.setAttribute('sizes', '100vw');
         inner.setAttribute('loading', 'eager');
+        stage.innerHTML = '';
+        stage.appendChild(copy);
+        stage.style.transition = 'none';
+        stage.style.opacity = dir ? '0' : '1';
+        stage.style.transform = dir ? 'translateX(' + (dir * 48) + 'px)' : 'none';
+        if (dir) {
+          void stage.offsetWidth;
+          stage.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+          stage.style.opacity = '1';
+          stage.style.transform = 'none';
+        }
+        counter.textContent = (i + 1) + ' / ' + photos.length;
+      };
+      var openBox = function (img) {
+        lastFocus = document.activeElement;
         box = document.createElement('div');
         box.className = 'lightbox';
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', 'Photo, full screen');
-        box.appendChild(copy);
+        box.setAttribute('aria-label', 'Photo, full screen. Swipe sideways for more photos, up or down to close.');
+        stage = document.createElement('div');
+        stage.className = 'lightbox-stage';
+        counter = document.createElement('p');
+        counter.className = 'lightbox-count';
         var x = document.createElement('button');
         x.type = 'button';
         x.className = 'lightbox-close';
         x.setAttribute('aria-label', 'Close photo');
         x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+        box.appendChild(stage);
+        box.appendChild(counter);
         box.appendChild(x);
         box.addEventListener('click', closeBox);
+
+        // Swipe handling
+        var sx = 0, sy = 0, axis = null, tracking = false;
+        box.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1) { tracking = false; return; }
+          tracking = true; axis = null;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          stage.style.transition = 'none';
+        }, { passive: true });
+        box.addEventListener('touchmove', function (e) {
+          if (!tracking) return;
+          var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+          if (!axis && Math.max(Math.abs(dx), Math.abs(dy)) > 8) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (axis === 'x') stage.style.transform = 'translateX(' + dx + 'px)';
+          else if (axis === 'y') {
+            stage.style.transform = 'translateY(' + dy + 'px)';
+            stage.style.opacity = String(Math.max(0.3, 1 - Math.abs(dy) / 400));
+          }
+        }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+          if (!tracking) return;
+          tracking = false;
+          var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+          var moved = Math.max(Math.abs(dx), Math.abs(dy)) > 8;
+          if (moved) e.preventDefault(); // a swipe is not a tap, so it won't close the viewer
+          if (axis === 'y' && Math.abs(dy) > 70) { closeBox(); return; }
+          if (axis === 'x' && Math.abs(dx) > 50) {
+            var next = current + (dx < 0 ? 1 : -1);
+            if (next >= 0 && next < photos.length) { show(next, dx < 0 ? 1 : -1); return; }
+          }
+          stage.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+          stage.style.transform = 'none';
+          stage.style.opacity = '1';
+        });
+
         document.body.appendChild(box);
         document.documentElement.classList.add('lightbox-open');
+        show(photos.indexOf(img), 0);
         x.focus();
       };
       gallery.addEventListener('click', function (e) {
@@ -99,7 +158,10 @@
         openBox(e.target);
       });
       document.addEventListener('keydown', function (e) {
+        if (!box) return;
         if (e.key === 'Escape') closeBox();
+        else if (e.key === 'ArrowRight' && current < photos.length - 1) show(current + 1, 1);
+        else if (e.key === 'ArrowLeft' && current > 0) show(current - 1, -1);
       });
       if (narrow.addEventListener) narrow.addEventListener('change', closeBox);
       else if (narrow.addListener) narrow.addListener(closeBox);

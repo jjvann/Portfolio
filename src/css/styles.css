@@ -570,7 +570,14 @@ a { color: var(--orange); }
   display: flex; align-items: center; justify-content: center;
   background: rgba(0, 0, 0, 0.9);
 }
+.lightbox { touch-action: none; }
+.lightbox-stage { display: flex; align-items: center; justify-content: center; max-width: 100vw; max-height: 100vh; max-height: 100svh; will-change: transform; }
 .lightbox picture { display: contents; }
+.lightbox-count {
+  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
+  text-align: center; font-size: 0.875rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
 .lightbox img {
   display: block; max-width: 100vw; max-height: 100vh; max-height: 100svh;
   width: auto; height: auto; object-fit: contain;
